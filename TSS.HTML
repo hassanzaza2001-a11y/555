@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تكسى للسائقين - تسجيل الدخول/إنشاء حساب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #f39c12;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --taxi-color: #FFC107;
+            --private-color: #4CAF50;
+            --delivery-color: #2196F3;
+            --bike-color: #9C27B0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            margin-left: 10px;
+        }
+        
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 50px auto;
+            gap: 30px;
+            padding: 0 20px;
+        }
+        
+        .auth-section {
+            flex: 1;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .auth-header h2 {
+            color: var(--dark-color);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .auth-header p {
+            color: #777;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+        
+        .btn-auth {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 1rem;
+        }
+        
+        .btn-auth:hover {
+            background-color: #c0392b;
+        }
+        
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #777;
+        }
+        
+        .auth-footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .driver-info {
+            margin-top: 2rem;
+            padding: 1rem;
+            background-color: var(--light-color);
+            border-radius: 8px;
+        }
+        
+        .driver-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .driver-info ul {
+            padding-right: 1.5rem;
+        }
+        
+        .driver-info li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .terms-checkbox {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+        }
+        
+        .terms-checkbox input {
+            margin-left: 10px;
+        }
+        
+        .tab-container {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--secondary-color);
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .vehicle-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 1rem 0;
+        }
+        
+        .vehicle-option {
+            flex: 1;
+            min-width: 120px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .vehicle-option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+        
+        .vehicle-option.selected {
+            border-color: var(--secondary-color);
+            background-color: rgba(231, 76, 60, 0.1);
+        }
+        
+        .vehicle-option i {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .vehicle-option.taxi {
+            color: var(--taxi-color);
+        }
+        
+        .vehicle-option.private {
+            color: var(--private-color);
+        }
+        
+        .vehicle-option.delivery {
+            color: var(--delivery-color);
+        }
+        
+        .vehicle-option.bike {
+            color: var(--bike-color);
+        }
+        
+        .vehicle-option input {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                margin: 20px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .vehicle-types {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span>تكسى للسائقين</span>
+            <i class="fas fa-taxi"></i>
+        </a>
+    </nav>
+    
+    <!-- الصفحة الرئيسية -->
+    <div class="container">
+        <div class="auth-section">
+            <div class="tab-container">
+                <div class="tab active" onclick="switchTab('login')">تسجيل الدخول</div>
+                <div class="tab" onclick="switchTab('register')">إنشاء حساب</div>
+            </div>
+            
+            <!-- قسم تسجيل الدخول -->
+            <div id="login-tab" class="tab-content active">
+                <div class="auth-header">
+                    <h2>تسجيل دخول السائق</h2>
+                    <p>سجل دخولك لإدارة رحلاتك وتحصيل أجورك</p>
+                </div>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="login-username">اسم المستخدم أو رقم الهاتف</label>
+                        <input type="text" id="login-username" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">كلمة المرور</label>
+                        <input type="password" id="login-password" class="form-control" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-auth">تسجيل الدخول</button>
+                    
+                    <div class="auth-footer">
+                        <p><a href="driver-forgot-password.html">نسيت كلمة المرور؟</a></p>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- قسم إنشاء حساب -->
+            <div id="register-tab" class="tab-content">
+                <div class="auth-header">
+                    <h2>تسجيل حساب سائق جديد</h2>
+                    <p>انضم إلى منصة تكسى وابدأ بكسب المال من اليوم الأول</p>
+                </div>
+                
+                <form id="registerForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">الاسم الأول</label>
+                            <input type="text" id="firstName" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lastName">اسم العائلة</label>
+                            <input type="text" id="lastName" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="password">كلمة المرور</label>
+                            <input type="password" id="password" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmPassword">تأكيد كلمة المرور</label>
+                            <input type="password" id="confirmPassword" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>نوع المركبة</label>
+                        <div class="vehicle-types">
+                            <label class="vehicle-option taxi" onclick="selectVehicle(this, 'taxi')">
+                                <input type="radio" name="vehicleType" value="taxi" required>
+                                <i class="fas fa-taxi"></i>
+                                <div>تاكسي</div>
+                            </label>
+                            
+                            <label class="vehicle-option private" onclick="selectVehicle(this, 'private')">
+                                <input type="radio" name="vehicleType" value="private">
+                                <i class="fas fa-car"></i>
+                                <div>سيارة خاصة</div>
+                            </label>
+                            
+                            <label class="vehicle-option delivery" onclick="selectVehicle(this, 'delivery')">
+                                <input type="radio" name="vehicleType" value="delivery">
+                                <i class="fas fa-truck"></i>
+                                <div>شحن</div>
+                            </label>
+                            
+                            <label class="vehicle-option bike" onclick="selectVehicle(this, 'bike')">
+                                <input type="radio" name="vehicleType" value="bike">
+                                <i class="fas fa-motorcycle"></i>
+                                <div>دراجة</div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <label for="agreeTerms">أوافق على <a href="#">الشروط والأحكام</a> و<a href="#">سياسة الخصوصية</a></label>
+                    </div>
+                    
+                    <button type="submit" class="btn-auth">إنشاء حساب</button>
+                    
+                    <div class="auth-footer">
+                        <p>لديك حساب بالفعل؟ <a href="#" onclick="switchTab('login')">سجل دخول</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="auth-section">
+            <div class="driver-info">
+                <h3>لماذا تنضم إلى تكسى؟</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle" style="color: var(--secondary-color);"></i> أرباح تنافسية وأجور عادلة</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--secondary-color);"></i> جدول عمل مرن حسب راحتك</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--secondary-color);"></i> دعم فني على مدار الساعة</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--secondary-color);"></i> نظام تقييم شفاف</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--secondary-color);"></i> تحصيل آمن وسريع للأرباح</li>
+                </ul>
+                
+                <h3 style="margin-top: 20px;">متطلبات التسجيل:</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle" style="color: var(--secondary-color);"></i> رخصة قيادة سارية المفعول</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--secondary-color);"></i> وثيقة تأمين المركبة</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--secondary-color);"></i> بطاقة هوية سارية</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--secondary-color);"></i> مركبة بحالة جيدة</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // تبديل بين تبويبات تسجيل الدخول والتسجيل
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            if(tabName === 'login') {
+                document.querySelector('.tab:nth-child(1)').classList.add('active');
+                document.getElementById('login-tab').classList.add('active');
+            } else {
+                document.querySelector('.tab:nth-child(2)').classList.add('active');
+                document.getElementById('register-tab').classList.add('active');
+            }
+        }
+        
+        // اختيار نوع المركبة
+        function selectVehicle(element, type) {
+            document.querySelectorAll('.vehicle-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            element.classList.add('selected');
+            document.querySelector(`input[value="${type}"]`).checked = true;
+        }
+        
+        // ✅ معالجة تسجيل الدخول
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+            
+            if(username && password) {
+                // توجيه إلى صفحة استقبال الطلبات
+                window.location.href = 'ستقبال.html';
+            } else {
+                alert('الرجاء إدخال اسم المستخدم وكلمة المرور');
+            }
+        });
+        
+        // ✅ معالجة إنشاء الحساب
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if(password !== confirmPassword) {
+                alert('كلمة المرور وتأكيدها غير متطابقين');
+                return;
+            }
+            
+            if(!document.getElementById('agreeTerms').checked) {
+                alert('يجب الموافقة على الشروط والأحكام');
+                return;
+            }
+            
+            // توجيه إلى صفحة الاستقبال
+            window.location.href = 'ستقبال.html';
+        });
+    </script>
+</body>
+</html>

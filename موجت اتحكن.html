@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تكسى - لوحة تحكم السائق</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #f39c12;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+        }
+        
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* الشريط الجانبي */
+        .sidebar {
+            width: 250px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem 0;
+            position: fixed;
+            height: 100%;
+        }
+        
+        .sidebar-header {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        
+        .driver-profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .driver-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        
+        .driver-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .driver-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .driver-rating {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+        }
+        
+        .sidebar-menu {
+            margin-top: 2rem;
+        }
+        
+        .menu-item {
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .menu-item:hover, .menu-item.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .menu-item i {
+            margin-left: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* المحتوى الرئيسي */
+        .main-content {
+            flex: 1;
+            margin-right: 250px;
+        }
+        
+        .top-bar {
+            background-color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: #f5f7fa;
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            width: 300px;
+        }
+        
+        .search-bar input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            padding: 0.3rem;
+            outline: none;
+        }
+        
+        .search-bar i {
+            color: #777;
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .notification-icon {
+            position: relative;
+            margin-left: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            margin-left: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .user-menu img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 10px;
+        }
+        
+        /* لوحة المعلومات */
+        .dashboard-content {
+            padding: 1.5rem;
+        }
+        
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .welcome-text h2 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-solid {
+            background-color: white;
+            color: var(--secondary-color);
+        }
+        
+        .btn-solid:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .stat-card:nth-child(1) .stat-icon {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: #3498db;
+        }
+        
+        .stat-card:nth-child(2) .stat-icon {
+            background-color: rgba(46, 204, 113, 0.1);
+            color: #2ecc71;
+        }
+        
+        .stat-card:nth-child(3) .stat-icon {
+            background-color: rgba(155, 89, 182, 0.1);
+            color: #9b59b6;
+        }
+        
+        .stat-card:nth-child(4) .stat-icon {
+            background-color: rgba(241, 196, 15, 0.1);
+            color: #f1c40f;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-title {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        /* رحلات اليوم */
+        .trips-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-header h3 {
+            font-size: 1.3rem;
+        }
+        
+        .see-all {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .see-all:hover {
+            text-decoration: underline;
+        }
+        
+        .trips-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .trips-table th, .trips-table td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .trips-table th {
+            color: #777;
+            font-weight: 500;
+        }
+        
+        .status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status.completed {
+            background-color: rgba(46, 204, 113, 0.1);
+            color: #2ecc71;
+        }
+        
+        .status.in-progress {
+            background-color: rgba(241, 196, 15, 0.1);
+            color: #f1c40f;
+        }
+        
+        .status.canceled {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+        }
+        
+        /* للجوال */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 70px;
+                overflow: hidden;
+            }
+            
+            .sidebar-header, .driver-name, .menu-item span {
+                display: none;
+            }
+            
+            .menu-item {
+                justify-content: center;
+                padding: 1rem 0;
+            }
+            
+            .menu-item i {
+                margin-left: 0;
+                font-size: 1.2rem;
+            }
+            
+            .main-content {
+                margin-right: 70px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .stats-cards {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .welcome-banner .btn {
+                margin-top: 1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-bar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- الشريط الجانبي -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="driver-profile">
+                    <div class="driver-avatar">
+                        <img src="../../images/driver-avatar.jpg" alt="صورة السائق">
+                    </div>
+                    <h3 class="driver-name">أحمد محمد</h3>
+                    <div class="driver-rating">
+                        <i class="fas fa-star"></i>
+                        <span>4.8</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-menu">
+                <div class="menu-item active" id="home-btn">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                </div>
+                <div class="menu-item" id="trips-btn">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span>الرحلات</span>
+                </div>
+                <div class="menu-item" id="wallet-btn">
+                    <i class="fas fa-wallet"></i>
+                    <span>المحفظة</span>
+                </div>
+                <div class="menu-item" id="vehicle-btn">
+                    <i class="fas fa-car"></i>
+                    <span>المركبة</span>
+                </div>
+                <div class="menu-item" id="stats-btn">
+                    <i class="fas fa-chart-line"></i>
+                    <span>الإحصائيات</span>
+                </div>
+                <div class="menu-item" id="settings-btn">
+                    <i class="fas fa-cog"></i>
+                    <span>الإعدادات</span>
+                </div>
+                <div class="menu-item" id="help-btn">
+                    <i class="fas fa-question-circle"></i>
+                    <span>المساعدة</span>
+                </div>
+                <div class="menu-item" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>تسجيل الخروج</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- المحتوى الرئيسي -->
+        <div class="main-content">
+            <div class="top-bar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="ابحث..." id="search-input">
+                </div>
+                
+                <div class="user-actions">
+                    <div class="notification-icon" id="notifications-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    
+                    <div class="user-menu" id="user-menu-btn">
+                        <img src="../../images/driver-avatar.jpg" alt="صورة المستخدم">
+                        <span>أحمد محمد</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-content">
+                <div class="welcome-banner">
+                    <div class="welcome-text">
+                        <h2>مرحباً بعودتك، أحمد!</h2>
+                        <p>لديك 3 رحلات مجدولة اليوم. آخر تحديث منذ 15 دقيقة</p>
+                    </div>
+                    <button class="btn btn-solid" id="start-work-btn">بدء العمل</button>
+                </div>
+                
+                <div class="stats-cards">
+                    <div class="stat-card" id="earnings-card">
+                        <div class="stat-card-header">
+                            <h3>إجمالي الأرباح</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">1,245 ر.س</div>
+                        <div class="stat-title">خلال آخر 7 أيام</div>
+                    </div>
+                    
+                    <div class="stat-card" id="completed-trips-card">
+                        <div class="stat-card-header">
+                            <h3>الرحلات المكتملة</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">28</div>
+                        <div class="stat-title">خلال هذا الشهر</div>
+                    </div>
+                    
+                    <div class="stat-card" id="rating-card">
+                        <div class="stat-card-header">
+                            <h3>تقييم العملاء</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">4.8</div>
+                        <div class="stat-title">من 5 نجوم</div>
+                    </div>
+                    
+                    <div class="stat-card" id="hours-card">
+                        <div class="stat-card-header">
+                            <h3>ساعات العمل</h3>
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">36 ساعة</div>
+                        <div class="stat-title">خلال هذا الأسبوع</div>
+                    </div>
+                </div>
+                
+                <div class="trips-section">
+                    <div class="section-header">
+                        <h3>رحلات اليوم</h3>
+                        <a href="#" class="see-all" id="view-all-trips">عرض الكل</a>
+                    </div>
+                    
+                    <table class="trips-table">
+                        <thead>
+                            <tr>
+                                <th>الحالة</th>
+                                <th>الوجهة</th>
+                                <th>العميل</th>
+                                <th>التوقيت</th>
+                                <th>المبلغ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="status completed">مكتملة</span></td>
+                                <td>حي المروج</td>
+                                <td>محمد عبدالله</td>
+                                <td>08:30 ص</td>
+                                <td>45 ر.س</td>
+                            </tr>
+                            <tr>
+                                <td><span class="status in-progress">قيد التنفيذ</span></td>
+                                <td>حي النخيل</td>
+                                <td>سارة أحمد</td>
+                                <td>10:15 ص</td>
+                                <td>32 ر.س</td>
+                            </tr>
+                            <tr>
+                                <td><span class="status canceled">ملغاة</span></td>
+                                <td>حي الروضة</td>
+                                <td>خالد سعيد</td>
+                                <td>11:45 ص</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td><span class="status completed">مكتملة</span></td>
+                                <td>حي العليا</td>
+                                <td>نورة محمد</td>
+                                <td>02:30 م</td>
+                                <td>28 ر.س</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // وظائف القائمة الجانبية
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // إزالة الفئة النشطة من جميع العناصر
+                document.querySelectorAll('.menu-item').forEach(el => {
+                    el.classList.remove('active');
+                });
+                
+                // إضافة الفئة النشطة للعنصر المحدد
+                this.classList.add('active');
+                
+                // عرض رسالة حسب الزر المختار
+                const itemId = this.id;
+                let message = '';
+                
+                switch(itemId) {
+                    case 'home-btn':
+                        message = 'تم الانتقال إلى الصفحة الرئيسية';
+                        break;
+                    case 'trips-btn':
+                        message = 'تم فتح صفحة الرحلات';
+                        break;
+                    case 'wallet-btn':
+                        message = 'تم فتح صفحة المحفظة';
+                        break;
+                    case 'vehicle-btn':
+                        message = 'تم فتح صفحة المركبة';
+                        break;
+                    case 'stats-btn':
+                        message = 'تم فتح صفحة الإحصائيات';
+                        break;
+                    case 'settings-btn':
+                        message = 'تم فتح صفحة الإعدادات';
+                        break;
+                    case 'help-btn':
+                        message = 'تم فتح صفحة المساعدة';
+                        break;
+                    case 'logout-btn':
+                        message = 'جاري تسجيل الخروج...';
+                        // يمكن هنا إضافة عملية تسجيل الخروج الفعلية
+                        setTimeout(() => {
+                            alert('تم تسجيل الخروج بنجاح');
+                        }, 1000);
+                        break;
+                }
+                
+                if(itemId !== 'logout-btn') {
+                    alert(message);
+                }
+            });
+        });
+        
+        // زر بدء العمل
+        document.getElementById('start-work-btn').addEventListener('click', function() {
+            const btn = this;
+            if(btn.textContent === 'بدء العمل') {
+                btn.textContent = 'إيقاف العمل';
+                btn.style.backgroundColor = '#e74c3c';
+                btn.style.color = 'white';
+                alert('تم بدء العمل بنجاح! سيتم تسجيل رحلاتك الآن.');
+            } else {
+                btn.textContent = 'بدء العمل';
+                btn.style.backgroundColor = 'white';
+                btn.style.color = '#e74c3c';
+                alert('تم إيقاف العمل. لن يتم تسجيل رحلات جديدة.');
+            }
+        });
+        
+        // زر الإشعارات
+        document.getElementById('notifications-btn').addEventListener('click', function() {
+            alert('لديك 3 إشعارات غير مقروءة:\n\n1. رحلة جديدة إلى حي الورود\n2. عميل قام بتقييمك بـ 5 نجوم\n3. تحديث جديد للتطبيق متاح');
+            document.querySelector('.notification-badge').textContent = '0';
+        });
+        
+        // قائمة المستخدم
+        document.getElementById('user-menu-btn').addEventListener('click', function() {
+            alert('قائمة المستخدم:\n\n- عرض الملف الشخصي\n- تعديل الإعدادات\n- تسجيل الخروج');
+        });
+        
+        // بطاقات الإحصائيات
+        document.querySelectorAll('.stat-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const cardId = this.id;
+                let message = '';
+                
+                switch(cardId) {
+                    case 'earnings-card':
+                        message = 'إجمالي الأرباح: 1,245 ر.س خلال آخر 7 أيام';
+                        break;
+                    case 'completed-trips-card':
+                        message = '28 رحلة مكتملة خلال هذا الشهر';
+                        break;
+                    case 'rating-card':
+                        message = 'تقييم العملاء: 4.8 من 5 نجوم بناءً على 45 تقييم';
+                        break;
+                    case 'hours-card':
+                        message = '36 ساعة عمل خلال هذا الأسبوع';
+                        break;
+                }
+                
+                alert(message);
+            });
+        });
+        
+        // زر عرض جميع الرحلات
+        document.getElementById('view-all-trips').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('سيتم عرض جميع الرحلات في صفحة مخصصة');
+        });
+        
+        // شريط البحث
+        document.getElementById('search-input').addEventListener('keypress', function(e) {
+            if(e.key === 'Enter') {
+                const searchTerm = this.value;
+                if(searchTerm.trim() !== '') {
+                    alert(`جاري البحث عن: "${searchTerm}"`);
+                } else {
+                    alert('الرجاء إدخال مصطلح البحث');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تِكْسي - السائقين</title>
+    <style>
+        * {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #f8f8f8;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+        
+        .header {
+            padding: 15px;
+            background: #FF6D00;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .page-title {
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .header-icons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-icons span {
+            margin-right: 15px;
+            cursor: pointer;
+        }
+        
+        .complete-registration-btn {
+            background: #4CAF50;
+            padding: 5px 10px;
+            border-radius: 5px;
+            color: white;
+            font-size: 14px;
+            margin-right: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .complete-registration-btn:hover {
+            background: #388E3C;
+        }
+        
+        .filter-options {
+            display: flex;
+            padding: 10px;
+            overflow-x: auto;
+            background: #FFF3E0;
+            white-space: nowrap;
+        }
+        
+        .filter-option {
+            margin-left: 10px;
+            padding: 8px 15px;
+            background: white;
+            border-radius: 20px;
+            border: 1px solid #FFB74D;
+            font-size: 14px;
+            color: #E65100;
+            cursor: pointer;
+        }
+        
+        .filter-option.active {
+            background: #FF6D00;
+            color: white;
+            border-color: #FF6D00;
+        }
+        
+        .trip-card {
+            margin: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border: 1px solid #FFE0B2;
+            position: relative;
+        }
+        
+        .trip-type {
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            background: #FF6D00;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        
+        .trip-destination {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            color: #BF360C;
+        }
+        
+        .trip-destination:before {
+            content: "📍";
+            margin-left: 5px;
+        }
+        
+        .trip-detail {
+            display: flex;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        
+        .trip-features {
+            display: flex;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+        
+        .feature-badge {
+            background: #FFE0B2;
+            color: #E65100;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-left: 8px;
+            margin-bottom: 5px;
+        }
+        
+        .trip-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            flex: 1;
+            margin: 0 5px;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .btn-accept {
+            background: #FF6D00;
+            color: white;
+        }
+        
+        .btn-reject {
+            background: #f5f5f5;
+            color: #FF6D00;
+            border: 1px solid #FF6D00;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            justify-content: space-around;
+            background: white;
+            padding: 10px 0;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+            border-top: 2px solid #FFE0B2;
+        }
+        
+        .nav-item {
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            cursor: pointer;
+        }
+        
+        .nav-item.active {
+            color: #FF6D00;
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 3px;
+        }
+        
+        .trip-price {
+            font-weight: bold;
+            font-size: 18px;
+            color: #FF6D00;
+            text-align: left;
+            margin-top: 5px;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #FF3D00;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .notification-icon {
+            position: relative;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .trip-card.accepted {
+            border: 2px solid #4CAF50;
+        }
+        
+        .trip-card.rejected {
+            opacity: 0.6;
+        }
+        
+        .vehicle-type {
+            background: #E3F2FD;
+            color: #1976D2;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-left: 8px;
+            margin-bottom: 5px;
+        }
+        
+        .customer-info {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        
+        .customer-info:before {
+            content: "👤";
+            margin-left: 5px;
+        }
+        
+        .call-btn {
+            background: none;
+            border: none;
+            color: #1976D2;
+            font-size: 16px;
+            margin-right: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div id="current-time">9:42</div>
+            <div class="page-title">الرحلات المتاحة</div>
+            <div class="header-icons">
+                <span class="complete-registration-btn" onclick="completeRegistration()">إكمال التسجيل</span>
+                <span class="notification-icon" onclick="showNotifications()">🔔
+                    <span class="notification-badge">3</span>
+                </span>
+                <span onclick="showProfile()">👤</span>
+            </div>
+        </div>
+        
+        <div class="filter-options">
+            <div class="filter-option active" onclick="filterTrips('all')">الكل</div>
+            <div class="filter-option" onclick="filterTrips('ride')">رحلات</div>
+            <div class="filter-option" onclick="filterTrips('delivery')">شحن</div>
+            <div class="filter-option" onclick="filterTrips('food')">توصيل طعام</div>
+        </div>
+        
+        <div class="trips-container">
+            <div class="trip-card" data-type="ride">
+                <div class="trip-type">رحلات</div>
+                <div class="trip-destination">وسط المدينة</div>
+                <div class="customer-info">
+                    <span>رقم العميل: 0541234567</span>
+                    <button class="call-btn" onclick="callCustomer('0541234567')">📞</button>
+                </div>
+                <div class="trip-detail">🚦 المسافة: 8 كم</div>
+                <div class="trip-detail">⏰ الوقت المتوقع: 15 دقيقة</div>
+                <div class="trip-detail">🕒 منذ 4 دقائق</div>
+                <div class="trip-features">
+                    <div class="vehicle-type">سيارة تكسي</div>
+                    <div class="vehicle-type">سيارة خاصة</div>
+                </div>
+                <div class="trip-price">₪35</div>
+                <div class="trip-actions">
+                    <button class="btn btn-accept" onclick="acceptTrip(this)">قبول الرحلة</button>
+                    <button class="btn btn-reject" onclick="rejectTrip(this)">رفض</button>
+                </div>
+            </div>
+            
+            <div class="trip-card" data-type="delivery">
+                <div class="trip-type">شحن</div>
+                <div class="trip-destination">من تل أبيب إلى القدس</div>
+                <div class="customer-info">
+                    <span>رقم العميل: 0509876543</span>
+                    <button class="call-btn" onclick="callCustomer('0509876543')">📞</button>
+                </div>
+                <div class="trip-detail">📦 حجم الأغراض: كبير</div>
+                <div class="trip-detail">🚚 المسافة: 60 كم</div>
+                <div class="trip-detail">🕒 منذ 15 دقيقة</div>
+                <div class="trip-features">
+                    <div class="vehicle-type">سيارة شحن</div>
+                    <div class="feature-badge">مساعدة في التحميل</div>
+                </div>
+                <div class="trip-price">₪120</div>
+                <div class="trip-actions">
+                    <button class="btn btn-accept" onclick="acceptTrip(this)">قبول الرحلة</button>
+                    <button class="btn btn-reject" onclick="rejectTrip(this)">رفض</button>
+                </div>
+            </div>
+            
+            <div class="trip-card" data-type="ride">
+                <div class="trip-type">رحلات</div>
+                <div class="trip-destination">مطار بن غوريون</div>
+                <div class="customer-info">
+                    <span>رقم العميل: 0525551234</span>
+                    <button class="call-btn" onclick="callCustomer('0525551234')">📞</button>
+                </div>
+                <div class="trip-detail">✈️ الرحلة: LY 123</div>
+                <div class="trip-detail">🚦 المسافة: 20 كم</div>
+                <div class="trip-detail">🕒 منذ 8 دقائق</div>
+                <div class="trip-features">
+                    <div class="vehicle-type">سيارة تكسي</div>
+                    <div class="feature-badge">مساعدة بالأمتعة</div>
+                </div>
+                <div class="trip-price">₪85</div>
+                <div class="trip-actions">
+                    <button class="btn btn-accept" onclick="acceptTrip(this)">قبول الرحلة</button>
+                    <button class="btn btn-reject" onclick="rejectTrip(this)">رفض</button>
+                </div>
+            </div>
+            
+            <div class="trip-card" data-type="food">
+                <div class="trip-type">توصيل طعام</div>
+                <div class="trip-destination">من مطعم بيتزا ماكس</div>
+                <div class="customer-info">
+                    <span>رقم العميل: 0537894561</span>
+                    <button class="call-btn" onclick="callCustomer('0537894561')">📞</button>
+                </div>
+                <div class="trip-detail">🍔 نوع الطلب: 2 وجبات</div>
+                <div class="trip-detail">🚗 المسافة: 3 كم</div>
+                <div class="trip-detail">🕒 منذ 12 دقيقة</div>
+                <div class="trip-features">
+                    <div class="vehicle-type">دراجة</div>
+                    <div class="vehicle-type">سيارة خاصة</div>
+                    <div class="feature-badge">توصيل سريع</div>
+                </div>
+                <div class="trip-price">₪18</div>
+                <div class="trip-actions">
+                    <button class="btn btn-accept" onclick="acceptTrip(this)">قبول الرحلة</button>
+                    <button class="btn btn-reject" onclick="rejectTrip(this)">رفض</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="changeTab('home')">
+                <div class="nav-icon">🏠</div>
+                <div>الرئيسية</div>
+            </div>
+            <div class="nav-item" onclick="changeTab('map')">
+                <div class="nav-icon">🗺️</div>
+                <div>الخريطة</div>
+            </div>
+            <div class="nav-item" onclick="changeTab('wallet')">
+                <div class="nav-icon">💰</div>
+                <div>المحفظة</div>
+            </div>
+            <div class="nav-item" onclick="changeTab('settings')">
+                <div class="nav-icon">⚙️</div>
+                <div>الإعدادات</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تحديث الوقت الحالي
+        function updateTime() {
+            const now = new Date();
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('current-time').textContent = `${hours}:${minutes}`;
+        }
+        
+        setInterval(updateTime, 1000);
+        updateTime();
+        
+        // عرض الإشعارات
+        function showNotifications() {
+            alert('لديك 3 إشعارات جديدة:\n\n1. رحلة جديدة متاحة\n2. تحديث التطبيق متاح\n3. تحويل جديد في المحفظة');
+        }
+        
+        // عرض الملف الشخصي
+        function showProfile() {
+            alert('الملف الشخصي للسائق:\n\nالاسم: أحمد محمد\nالتقييم: ★★★★☆\nالرصيد: 1,245 ₪\nالرحلات المكتملة: 147');
+        }
+        
+        // الاتصال بالعميل
+        function callCustomer(phoneNumber) {
+            if (confirm(`هل تريد الاتصال بالرقم ${phoneNumber}؟`)) {
+                alert(`جاري الاتصال بالرقم ${phoneNumber}...`);
+                // هنا يمكنك إضافة كود الاتصال الفعلي
+            }
+        }
+        
+        // قبول الرحلة
+        function acceptTrip(button) {
+            const tripCard = button.closest('.trip-card');
+            tripCard.classList.add('accepted');
+            tripCard.querySelector('.trip-actions').innerHTML = '<button class="btn btn-accept" style="width:100%" onclick="startTrip(this)">بدء الرحلة</button>';
+            alert('تم قبول الرحلة بنجاح! الرجاء التوجه إلى موقع العميل.');
+        }
+        
+        // رفض الرحلة
+        function rejectTrip(button) {
+            const tripCard = button.closest('.trip-card');
+            tripCard.classList.add('rejected');
+            tripCard.querySelector('.trip-actions').innerHTML = '<button class="btn btn-reject" style="width:100%" onclick="undoReject(this)">تراجع</button>';
+        }
+        
+        // تراجع عن الرفض
+        function undoReject(button) {
+            const tripCard = button.closest('.trip-card');
+            tripCard.classList.remove('rejected');
+            const tripType = tripCard.dataset.type;
+            
+            let actionsHTML = `
+                <button class="btn btn-accept" onclick="acceptTrip(this)">قبول الرحلة</button>
+                <button class="btn btn-reject" onclick="rejectTrip(this)">رفض</button>
+            `;
+            
+            tripCard.querySelector('.trip-actions').innerHTML = actionsHTML;
+        }
+        
+        // بدء الرحلة
+        function startTrip(button) {
+            const tripCard = button.closest('.trip-card');
+            tripCard.querySelector('.trip-actions').innerHTML = `
+                <button class="btn btn-accept" style="width:100%" onclick="completeTrip(this)">تم الانتهاء</button>
+            `;
+            alert('تم بدء الرحلة! الرجاء توصيل العميل/الطلب إلى الوجهة المحددة.');
+        }
+        
+        // إكمال الرحلة
+        function completeTrip(button) {
+            const tripCard = button.closest('.trip-card');
+            tripCard.remove();
+            alert('تم إكمال الرحلة بنجاح! سيتم إضافة المبلغ إلى محفظتك.');
+        }
+        
+        // تصفية الرحلات حسب النوع
+        function filterTrips(type) {
+            // تحديث الفلاتر النشطة
+            document.querySelectorAll('.filter-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // تصفية الرحلات
+            const trips = document.querySelectorAll('.trip-card');
+            trips.forEach(trip => {
+                if (type === 'all' || trip.dataset.type === type) {
+                    trip.style.display = 'block';
+                } else {
+                    trip.style.display = 'none';
+                }
+            });
+        }
+        
+        // تغيير التبويبات
+        function changeTab(tab) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.nav-item').classList.add('active');
+            
+            // هنا يمكنك إضافة منطق لتحميل محتوى التبويب الجديد
+            alert(`تم التبديل إلى تبويب ${tab}`);
+        }
+        
+        // إكمال التسجيل - التوجيه إلى صفحة kkk.html
+        function completeRegistration() {
+            window.location.href = 'kkk.html';
+        }
+    </script>
+</body>
+</html>

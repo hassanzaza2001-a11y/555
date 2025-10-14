@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تكسي - تطبيق النقل والتوصيل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF6D00;
+            --primary-dark: #E65100;
+            --primary-light: #FF9E40;
+            --secondary: #333333;
+            --accent: #00BFA5;
+            --text: #333333;
+            --light-text: #FFFFFF;
+            --gray: #F5F5F5;
+            --dark-gray: #E0E0E0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--gray);
+        }
+
+        .app-container {
+            max-width: 450px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* الهيدر */
+        .app-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--light-text);
+            padding: 20px 15px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            margin-left: 8px;
+            font-size: 20px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .header-icon {
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .promo-banner {
+            background-color: rgba(255,255,255,0.15);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .promo-banner i {
+            margin-left: 8px;
+        }
+
+        /* شريط البحث */
+        .search-container {
+            padding: 0 15px;
+            position: relative;
+            top: -15px;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .location-inputs {
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .input-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            color: var(--primary);
+        }
+
+        .location-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid var(--dark-gray);
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        /* أنواع الخدمات */
+        .services-section {
+            padding: 20px 15px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .see-all {
+            font-size: 14px;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            padding: 12px 8px;
+            text-align: center;
+            border: 1px solid var(--dark-gray);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(255,109,0,0.1);
+            border-color: var(--primary-light);
+        }
+
+        .service-card.active {
+            border-color: var(--primary);
+            background-color: #FFF5ED;
+        }
+
+        .service-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-light);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-size: 18px;
+        }
+
+        .service-name {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* الخريطة */
+        .map-container {
+            height: 200px;
+            background-color: var(--gray);
+            margin: 10px 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #eeeeee 25%, #ffffff 25%, #ffffff 50%, #eeeeee 50%, #eeeeee 75%, #ffffff 75%, #ffffff 100%);
+            background-size: 20px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .driver-marker {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--primary);
+            font-size: 24px;
+            text-shadow: 0 0 5px white;
+        }
+
+        /* زر التأكيد */
+        .confirm-btn {
+            position: fixed;
+            bottom: 80px;
+            left: 20px;
+            right: 20px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 109, 0, 0.3);
+            transition: all 0.3s;
+            z-index: 5;
+        }
+
+        .confirm-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* القائمة السفلية */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -2px 15px rgba(0,0,0,0.1);
+            max-width: 450px;
+            margin: 0 auto;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #888;
+            font-size: 12px;
+            position: relative;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            font-size: 22px;
+            margin-bottom: 3px;
+        }
+
+        .nav-badge {
+            position: absolute;
+            top: -5px;
+            left: 15px;
+            background-color: var(--accent);
+            color: white;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        /* نافذة تسجيل الدخول */
+        .login-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .login-header h2 {
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--dark-gray);
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .login-footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- الهيدر -->
+        <div class="app-header">
+            <div class="header-top">
+                <div class="logo">
+                    <span>تكسي</span>
+                    <i class="fas fa-taxi logo-icon"></i>
+                </div>
+                <div class="header-actions">
+                    <div class="header-icon" id="notificationsBtn"><i class="fas fa-bell"></i></div>
+                    <div class="header-icon" id="profileBtn"><i class="fas fa-user"></i></div>
+                </div>
+            </div>
+            <div class="promo-banner">
+                <i class="fas fa-tag"></i>
+                <span>خصم 20% على أول طلب توصيل طعام</span>
+            </div>
+        </div>
+        
+        <!-- شريط البحث -->
+        <div class="search-container">
+            <div class="search-box">
+                <div class="location-inputs">
+                    <div class="input-group">
+                        <div class="input-icon"><i class="fas fa-circle"></i></div>
+                        <input type="text" class="location-input" placeholder="موقعك الحالي" value="جدة، حي الصفا">
+                    </div>
+                    <div class="input-group">
+                        <div class="input-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <input type="text" class="location-input" placeholder="أين تريد الذهاب؟">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- أنواع الخدمات -->
+        <div class="services-section">
+            <div class="section-title">
+                <span>اختر خدمتك</span>
+                <a href="#" class="see-all" id="showAllServices">عرض الكل</a>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card active">
+                    <div class="service-icon"><i class="fas fa-taxi"></i></div>
+                    <div class="service-name">تكسي</div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-car"></i></div>
+                    <div class="service-name">سيارة خاصة</div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-motorcycle"></i></div>
+                    <div class="service-name">دراجة</div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-hamburger"></i></div>
+                    <div class="service-name">توصيل طعام</div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-shopping-bag"></i></div>
+                    <div class="service-name">توصيل مشتريات</div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-gifts"></i></div>
+                    <div class="service-name">توصيل هدايا</div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-box"></i></div>
+                    <div class="service-name">شحن سريع</div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-truck"></i></div>
+                    <div class="service-name">شحن أثاث</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- الخريطة -->
+        <div class="map-container">
+            <div class="map-placeholder">
+                <div class="driver-marker"><i class="fas fa-car"></i></div>
+                <span>خريطة المنطقة</span>
+            </div>
+        </div>
+        
+        <!-- زر التأكيد -->
+        <button class="confirm-btn" id="confirmOrderBtn">تأكيد الطلب</button>
+        
+        <!-- القائمة السفلية -->
+        <div class="bottom-nav">
+            <div class="nav-item active" id="homeNav">
+                <div class="nav-icon"><i class="fas fa-home"></i></div>
+                <div>الرئيسية</div>
+            </div>
+            <div class="nav-item" id="ordersNav">
+                <div class="nav-icon"><i class="fas fa-history"></i></div>
+                <div>طلباتي</div>
+            </div>
+            <div class="nav-item" id="walletNav">
+                <div class="nav-icon"><i class="fas fa-wallet"></i></div>
+                <div>المحفظة</div>
+            </div>
+            <div class="nav-item" id="notificationsNav">
+                <div class="nav-icon"><i class="fas fa-bell"></i></div>
+                <div>الإشعارات</div>
+                <div class="nav-badge">2</div>
+            </div>
+            <div class="nav-item" id="profileNav">
+                <div class="nav-icon"><i class="fas fa-user"></i></div>
+                <div>حسابي</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة تسجيل الدخول -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-container">
+            <div class="login-header">
+                <h2>تسجيل الدخول</h2>
+                <p>سجل دخولك للوصول إلى حسابك</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn-login">تسجيل الدخول</button>
+                <div class="login-footer">
+                    <p>ليس لديك حساب؟ <a href="#" id="registerLink">إنشاء حساب</a></p>
+                    <p><a href="#" id="forgotPasswordLink">نسيت كلمة المرور؟</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // حالة المستخدم
+        let isLoggedIn = false;
+        let currentUser = null;
+
+        // عناصر DOM
+        const loginModal = document.getElementById('loginModal');
+        const loginForm = document.getElementById('loginForm');
+        const profileBtn = document.getElementById('profileBtn');
+        const notificationsBtn = document.getElementById('notificationsBtn');
+        const confirmBtn = document.getElementById('confirmOrderBtn');
+        const serviceCards = document.querySelectorAll('.service-card');
+        const showAllServices = document.getElementById('showAllServices');
+        const registerLink = document.getElementById('registerLink');
+        const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        // فتح نافذة تسجيل الدخول
+        profileBtn.addEventListener('click', function() {
+            if (!isLoggedIn) {
+                loginModal.style.display = 'flex';
+            } else {
+                // الانتقال إلى صفحة الملف الشخصي
+                alert(`مرحباً ${currentUser.name}`);
+            }
+        });
+
+        // إشعارات
+        notificationsBtn.addEventListener('click', function() {
+            if (!isLoggedIn) {
+                loginModal.style.display = 'flex';
+                alert('الرجاء تسجيل الدخول أولاً لعرض الإشعارات');
+            } else {
+                alert('لديك إشعاران جديدان');
+            }
+        });
+
+        // إغلاق النافذة عند النقر خارجها
+        loginModal.addEventListener('click', function(e) {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+        });
+
+        // معالجة تسجيل الدخول
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // محاكاة التحقق من بيانات الدخول
+            if (email && password) {
+                // في تطبيق حقيقي، هنا ستكون هناك طلب AJAX للخادم
+                isLoggedIn = true;
+                currentUser = {
+                    name: 'مستخدم تكسي',
+                    email: email
+                };
+                
+                loginModal.style.display = 'none';
+                alert('تم تسجيل الدخول بنجاح!');
+            } else {
+                alert('الرجاء إدخال البريد الإلكتروني وكلمة المرور');
+            }
+        });
+
+        // تفعيل اختيار الخدمات
+        serviceCards.forEach(card => {
+            card.addEventListener('click', function() {
+                serviceCards.forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // عرض جميع الخدمات
+        showAllServices.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('عرض جميع الخدمات المتاحة');
+        });
+
+        // إنشاء حساب جديد
+        registerLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('سيتم توجيهك إلى صفحة إنشاء حساب جديد');
+        });
+
+        // نسيت كلمة المرور
+        forgotPasswordLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('سيتم توجيهك إلى صفحة استعادة كلمة المرور');
+        });
+
+        // معالجة تأكيد الطلب
+        confirmBtn.addEventListener('click', function() {
+            if (!isLoggedIn) {
+                loginModal.style.display = 'flex';
+                alert('الرجاء تسجيل الدخول أولاً');
+                return;
+            }
+            
+            const activeService = document.querySelector('.service-card.active .service-name').textContent;
+            confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري البحث عن سائق';
+            
+            setTimeout(() => {
+                alert(`تم تأكيد طلبك لخدمة ${activeService}! سيصل السائق خلال 5 دقائق`);
+                confirmBtn.innerHTML = 'تأكيد الطلب';
+                
+                // إضافة الطلب إلى سجل الطلبات
+                const order = {
+                    service: activeService,
+                    date: new Date().toLocaleString(),
+                    status: 'قيد التنفيذ'
+                };
+                console.log('تم إضافة الطلب:', order);
+            }, 2000);
+        });
+
+        // التنقل بين القوائم
+        navItems.forEach(item => {
+            item.addEventListener('click', function() {
+                navItems.forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+                
+                const navId = this.id;
+                switch(navId) {
+                    case 'homeNav':
+                        alert('انتقلت إلى الصفحة الرئيسية');
+                        break;
+                    case 'ordersNav':
+                        if (!isLoggedIn) {
+                            loginModal.style.display = 'flex';
+                            alert('الرجاء تسجيل الدخول لعرض طلباتك');
+                        } else {
+                            alert('عرض صفحة طلباتي');
+                        }
+                        break;
+                    case 'walletNav':
+                        if (!isLoggedIn) {
+                            loginModal.style.display = 'flex';
+                            alert('الرجاء تسجيل الدخول لعرض محفظتك');
+                        } else {
+                            alert('عرض صفحة المحفظة');
+                        }
+                        break;
+                    case 'notificationsNav':
+                        if (!isLoggedIn) {
+                            loginModal.style.display = 'flex';
+                            alert('الرجاء تسجيل الدخول لعرض الإشعارات');
+                        } else {
+                            alert('عرض صفحة الإشعارات');
+                        }
+                        break;
+                    case 'profileNav':
+                        if (!isLoggedIn) {
+                            loginModal.style.display = 'flex';
+                        } else {
+                            alert('عرض صفحة الملف الشخصي');
+                        }
+                        break;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
